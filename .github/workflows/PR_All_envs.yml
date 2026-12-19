@@ -32,6 +32,8 @@ jobs:
           - { env: "esp32-c5-tft",                    family: "ESP32-C5",}
           - { env: "esp32-c5-tft-ST7789-170x320",     family: "ESP32-C5",}
           - { env: "esp32-c5-tft-ST7789-240x320",     family: "ESP32-C5",}
+          - { env: "esp32c6-st7796",                 family: "ESP32-C6",}
+          - { env: "esp32c6-st7796-4mb",              family: "ESP32-C6",}
           - { env: "esp-wroom32-ili9341",             family: "ESP32",}
           - { env: "esp-wroom32-st7789",              family: "ESP32",}
           - { env: "esp32-c5-tft-ST7789-170x320",     family: "ESP32-C5",}

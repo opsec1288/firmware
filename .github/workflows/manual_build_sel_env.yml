@@ -34,6 +34,8 @@ on:
           - "esp32-c5-tft"
           - "esp32-c5-tft-ST7789-170x320"
           - "esp32-c5-tft-ST7789-240x320"
+          - "esp32c6-st7796"
+          - "esp32c6-st7796-4mb"
           - "esp32-s3-devkitc-1"
           - "esp32-s3-devkitc-1-psram"
           - "esp32s3-ili9341"
