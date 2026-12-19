@@ -71,7 +71,16 @@ SPI3_HOST = 2
 */
 
 // ESP32 specific SPI port selection - only SPI2_HOST available on C3
+// NOTE: this must be the raw SPI controller number (not the spi_host_device_t
+// enum) because it is used in SPI_xxx_REG(SPI_PORT) register-address macros.
+// On ESP32-C3/C5/C6 the enum is 0-based (SPI1_HOST=0, SPI2_HOST=1) while the
+// C6 soc headers' REG_SPI_BASE(i) expects controller "2" (GPSPI2). Using the
+// enum value yields a NULL register base and a Store access fault at boot.
+#if defined(CONFIG_IDF_TARGET_ESP32C6)
+#define SPI_PORT 2  // REG_SPI_BASE(i) on C6 resolves only for i==2 (GPSPI2)
+#else
 #define SPI_PORT SPI2_HOST
+#endif
 
 #ifdef RPI_DISPLAY_TYPE
 #define CMD_BITS (16 - 1)
