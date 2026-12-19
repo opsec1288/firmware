@@ -49,16 +49,24 @@ The `*_factory.bin` file is a complete image (bootloader + partition table +
 app) and goes to offset `0x0`:
 
 ```bash
-# 1) wipe old firmware/partitions (recommended for a clean start)
-esptool.py --chip esp32c6 --port /dev/ttyUSB0 erase_flash
+# 1) check the flash size if unsure which image to use (8MB or 4MB)
+esptool --port /dev/ttyACM0 flash-id
 
-# 2) flash the image at 0x0
-esptool.py --chip esp32c6 --port /dev/ttyUSB0 --baud 921600 \
-    write_flash 0x0 bruce_esp32c6_st7796_8mb_factory.bin
+# 2) wipe old firmware/partitions (recommended for a clean start)
+esptool --port /dev/ttyACM0 erase-flash
 
-# 3) watch the boot log (CTRL+] to exit)
-python3 -m serial.tools.miniterm /dev/ttyUSB0 115200
+# 3) flash the image at 0x0
+esptool --port /dev/ttyACM0 --baud 921600 \
+    write-flash 0x0 bruce_esp32c6_st7796_8mb_factory.bin
+
+# 4) watch the boot log (CTRL+] to exit)
+python3 -m serial.tools.miniterm /dev/ttyACM0 115200
 ```
+
+Note for esptool v5+ (2025+): `--port`, `--baud` and `--chip` are **global**
+options and must come BEFORE the subcommand (`esptool --port X erase-flash`),
+not after it. The old spelling `esptool.py erase_flash --port X` no longer
+works. Subcommands use dashes too (`erase-flash`, `write-flash`).
 
 If `esptool` can't connect (`Connecting........_____.....` then fails):
 
