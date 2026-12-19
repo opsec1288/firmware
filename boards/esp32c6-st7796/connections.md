@@ -31,7 +31,7 @@ A 4 MB build always runs on an 8 MB board; the reverse will not fit.
 | DC/RS | **4** | |
 | SDI (MOSI) | **19** | |
 | SCK | **21** | |
-| LED | **14** | Backlight (PWM dimming) |
+| LED | **23** | Backlight (PWM dimming); compact dev kits without GPIO 14 |
 | SDO (MISO) | **20** | |
 
 ### Touch (XPT2046, same SPI bus)
